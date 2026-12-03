@@ -39,17 +39,17 @@ class DatasetFeatureSelector:
 
         for i, dataset in enumerate(datasets):
             
-            if (
-                not self.config.data_manager.dataset[i].feature_selector
-                or self.config.data_manager.dataset[i].feature_selector.method == FeatureSelectionMethod.NONE
-            ):
-                self.logger.warning(
-                    f"No feature selector defined for dataset {self.config.data_manager.dataset[i].name}. Skipping."
-                )
+            conf_dataset = self.config.data_manager.dataset[i]
+            config = conf_dataset.feature_selector
+            fs_method = conf_dataset.feature_selector.method == FeatureSelectionMethod.NONE
+            
+            if (not config or fs_method):
+                ds_name = conf_dataset.name
+                self.logger.warning(f"No feature selector defined for dataset {ds_name}. Skipping.")
+
                 processed_datasets.append(dataset)
                 continue
 
-            config = self.config.data_manager.dataset[i].feature_selector
             self.logger.info(f"Applying feature selection method '{config.method.value}' to dataset {i}.")
             
             data = self._load_dataset(dataset)
@@ -79,19 +79,16 @@ class DatasetFeatureSelector:
         if params is None:
             raise ValueError("Parameters for logistic regression feature selection are not configured.")
 
-        X_train_new = (
-            dataset.X_train
-            .replace([np.inf, -np.inf], np.nan)
-            .dropna(axis=1) # LogisticRegression is sensitive to NaNs and infinities
-            .drop(columns=InternalLabel.__values__(), errors="ignore") # Ensure 'attack_category' and 'target_label' are not in X
-        )
+        X_train_new = dataset.X_train.replace(
+            [np.inf, -np.inf], np.nan
+            ).dropna(axis=1 # LogisticRegression is sensitive to NaNs and infinities
+            ).drop(columns=InternalLabel.__values__(), errors="ignore") # Ensure 'attack_category' and 'target_label' are not in X
+        
         y = dataset.y_train[InternalLabel.TARGET_LABEL.value]
 
-        X_test_new = (
-            dataset.X_test
-            .replace([np.inf, -np.inf], np.nan)
-            .reindex(columns=X_train_new.columns)
-        )
+        X_test_new = dataset.X_test.replace(
+            [np.inf, -np.inf], np.nan
+            ).reindex(columns=X_train_new.columns)
 
         logreg_model = LogisticRegression(
             C=params.C,
@@ -131,9 +128,7 @@ class DatasetFeatureSelector:
         # Reconstruct the DataFrame with selected features and original labels
         selected_df = pd.concat([X_train_selected, X_test_selected]).sort_index()
         target = pd.concat([y, dataset.y_test]).reindex(selected_df.index)
-        
-        #selected_df[InternalLabel.ATTACK_CATEGORY.value] = dataset[InternalLabel.ATTACK_CATEGORY.value]
-        #selected_df[InternalLabel.TARGET_LABEL.value] = dataset[InternalLabel.TARGET_LABEL.value]
+
         selected_df = pd.concat([selected_df, target], axis=1)
         
         return selected_df
@@ -145,22 +140,18 @@ class DatasetFeatureSelector:
         params = self.config.data_manager.dataset[config_index].feature_selector.params
         threshold = float(params.threshold) if params and hasattr(params, "threshold") else 0.0
 
-        X_train_new = (
-            dataset.X_train
-            .drop(columns=InternalLabel.__values__(), errors="ignore")
-            .select_dtypes(include=np.number)  # Variance is only for numeric features
-        )
+        X_train_new = dataset.X_train.drop(
+            columns=InternalLabel.__values__(), errors="ignore"
+            ).select_dtypes(include=np.number)  # Variance is only for numeric features
+        
         X_train_new = X_train_new.replace([np.inf, -np.inf], np.nan).dropna(axis=1)
 
-        X_test_new = (
-            dataset.X_test
-            .drop(columns=InternalLabel.__values__(), errors="ignore")
-            .select_dtypes(include=np.number)  # Variance is only for numeric features
-        )
-        X_test_new = (
-            X_test_new.replace([np.inf, -np.inf], np.nan)
-            .reindex(columns=X_train_new.columns)
-        )
+        X_test_new = dataset.X_test.drop(
+            columns=InternalLabel.__values__(), errors="ignore"
+            ).select_dtypes(include=np.number)  # Variance is only for numeric features
+        X_test_new = X_test_new.replace(
+            [np.inf, -np.inf], np.nan
+            ).reindex(columns=X_train_new.columns)
 
         selector = VarianceThreshold(threshold=threshold)
         X_train_array = selector.fit_transform(X_train_new)
