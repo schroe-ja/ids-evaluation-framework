@@ -52,7 +52,7 @@ class DatasetFeatureSelector:
             config = self.config.data_manager.dataset[i].feature_selector
             self.logger.info(f"Applying feature selection method '{config.method.value}' to dataset {i}.")
             
-            data = _load_dataset(dataset)
+            data = self._load_dataset(dataset)
 
             match config.method:
                 case FeatureSelectionMethod.LOGISTIC_REGRESSION:
@@ -130,7 +130,7 @@ class DatasetFeatureSelector:
 
         # Reconstruct the DataFrame with selected features and original labels
         selected_df = pd.concat([X_train_selected, X_test_selected]).sort_index()
-        target = pd.concat([y_train, y_test]).reindex(selected_df.index)
+        target = pd.concat([y, dataset.y_test]).reindex(selected_df.index)
         
         #selected_df[InternalLabel.ATTACK_CATEGORY.value] = dataset[InternalLabel.ATTACK_CATEGORY.value]
         #selected_df[InternalLabel.TARGET_LABEL.value] = dataset[InternalLabel.TARGET_LABEL.value]
@@ -163,18 +163,17 @@ class DatasetFeatureSelector:
         )
 
         selector = VarianceThreshold(threshold=threshold)
+        X_train_array = selector.fit_transform(X_train_new)
+
         selected_features = X_train_new.columns[selector.get_support()]
 
+        X_test_array = selector.transform(X_test_new)
+
         X_train_selected = pd.DataFrame(
-            selector.fit_transform(X_train_new),
-            columns=selected_features,
-            index=X_train_new.index
+            X_train_array, columns=selected_features, index=X_train_new.index
         )
-        
         X_test_selected = pd.DataFrame(
-            selector.transform(X_test_new),
-            columns=selected_features,
-            index=X_test_new.index
+            X_test_array, columns=selected_features, index=X_test_new.index
         )
 
         self.logger.info(
@@ -208,7 +207,7 @@ class DatasetFeatureSelector:
         X_train_new = dataset.X_train.drop(columns=InternalLabel.__values__(), errors="ignore")
         X_test_new = dataset.X_test.drop(
             columns=InternalLabel.__values__(), errors="ignore"
-        ).reindex(columns=X_train.columns)
+        ).reindex(columns=X_train_new.columns)
 
         X_numeric = X_train_new.select_dtypes(include=np.number)
 
@@ -218,8 +217,8 @@ class DatasetFeatureSelector:
 
         selected_features = X_train_new.columns.drop(to_drop)
 
-        X_train_selected = X_train.loc[:, selected_features]
-        X_test_selected = X_test.loc[:, selected_features]
+        X_train_selected = X_train_new.loc[:, selected_features]
+        X_test_selected = X_test_new.loc[:, selected_features]
 
         self.logger.info(f"Dropped {len(to_drop)} highly correlated features (threshold={threshold}).")
         self.metadata["steps"].append(

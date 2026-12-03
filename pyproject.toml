@@ -32,8 +32,7 @@ dependencies = [
     "torch>=2.10.0",
     "typer[rich]>=0.21.1",
     "xgboost>=3.1.3",
-    "pyarrow>=25.0.0",
-    "dataclass"
+    "pyarrow>=25.0.0"
 ]
 
 [project.scripts]

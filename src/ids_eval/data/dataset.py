@@ -6,5 +6,5 @@ import pandas as pd
 class Dataset:
     X_train: pd.DataFrame
     X_test: pd.DataFrame
-    y_train: pd.DataSeries
-    y_test: pd.DataSeries
+    y_train: pd.DataFrame
+    y_test: pd.DataFrame

@@ -127,11 +127,10 @@ class TestFeatureSelection(unittest.TestCase):
             selector_instance=selector_instance,
             fsl="logistic_regression_feature_selection",
         ))
-        self._calculate_result(feature_names, result, dataset, target_col, selector_instance, "logistic_regression_feature_selection")
     
     def test_variance_threshold(self) -> None:
 
-        dataset, feature_names, target_col = (self._load_test_data())
+        dataset, feature_names, target_col = self._load_test_data()
 
         params = SimpleNamespace(threshold=0.0)
         selector_instance = self._make_selector_instance(params)
@@ -146,10 +145,9 @@ class TestFeatureSelection(unittest.TestCase):
             selector_instance=selector_instance,
             fsl="variance_threshold_feature_selection",
         ))
-        self._calculate_result(feature_names, result, dataset, target_col, selector_instance, "variance_threshold_feature_selection")
 
     def test_correlation_threshold(self) -> None:
-        dataset, feature_names, target_col = (self._load_test_data())
+        dataset, feature_names, target_col = self._load_test_data()
 
         params = SimpleNamespace(threshold=0.95)
         selector_instance = self._make_selector_instance(params)
@@ -166,4 +164,3 @@ class TestFeatureSelection(unittest.TestCase):
             sc=False,
             sf=False,
         ))
-        self._calculate_result(feature_names, result, dataset, target_col, selector_instance, "correlation_threshold_feature_selection", sc=False, sf=False)
