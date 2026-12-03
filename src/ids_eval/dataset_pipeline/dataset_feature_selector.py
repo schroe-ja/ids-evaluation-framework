@@ -8,6 +8,7 @@ from sklearn.feature_selection import SelectFromModel, VarianceThreshold
 from sklearn.linear_model import LogisticRegression
 
 from ids_eval.dto.run_config import RunConfig
+from ids_eval.data.dataset import Dataset
 from ids_eval.enumeration.feature_selection_method import FeatureSelectionMethod
 from ids_eval.enumeration.internal_label import InternalLabel
 
@@ -19,6 +20,18 @@ class DatasetFeatureSelector:
         self.config: RunConfig = config
         self.metadata = {"steps": []}
         self.logger = logging.getLogger(__name__)
+    
+    @staticmethod
+    def _load_dataset(dataset: pd.DataFrame) -> Dataset:
+        
+        X_train, X_test, y_train, y_test = dataset
+
+        return Dataset(
+            X_train=X_train,
+            X_test=X_test,
+            y_train=y_train,
+            y_test=y_test
+        )
 
     def select_features(self, datasets: list[pd.DataFrame]) -> list[pd.DataFrame]:
         
@@ -38,17 +51,16 @@ class DatasetFeatureSelector:
 
             config = self.config.data_manager.dataset[i].feature_selector
             self.logger.info(f"Applying feature selection method '{config.method.value}' to dataset {i}.")
-
-            #processed_dataset = dataset
-            X_train, X_test, y_train, y_test = dataset
+            
+            data = _load_dataset(dataset)
 
             match config.method:
                 case FeatureSelectionMethod.LOGISTIC_REGRESSION:
-                    processed_dataset = self._logistic_regression(X_train, X_test, y_train, y_test, i)
+                    processed_dataset = self._logistic_regression(data, i)
                 case FeatureSelectionMethod.VARIANCE_THRESHOLD:
-                    processed_dataset = self._variance_threshold(X_train, X_test, y_train, y_test, i)
+                    processed_dataset = self._variance_threshold(data, i)
                 case FeatureSelectionMethod.CORRELATION_THRESHOLD:
-                    processed_dataset = self._correlation_threshold(X_train, X_test, y_train, y_test, i)
+                    processed_dataset = self._correlation_threshold(data, i)
                 case _:
                     self.logger.error(f"Unsupported feature selection method: {config.method}")
                     raise ValueError(f"Unsupported feature selection method: {config.method}")
@@ -59,7 +71,8 @@ class DatasetFeatureSelector:
         
         return processed_datasets
 
-    def _logistic_regression(self, X_train: pd.DataFrame, X_test: pd.DataFrame, y_train: pd.DataSeries, y_test: pd.DataSeries, config_index: int) -> pd.DataFrame:
+    def _logistic_regression(self, dataset: Dataset, config_index: int) -> pd.DataFrame:
+
         self.logger.info("Using Logistic Regression to select features.")
 
         params = self.config.data_manager.dataset[config_index].feature_selector.params
@@ -67,16 +80,15 @@ class DatasetFeatureSelector:
             raise ValueError("Parameters for logistic regression feature selection are not configured.")
 
         X_train_new = (
-            X_train
+            dataset.X_train
             .replace([np.inf, -np.inf], np.nan)
             .dropna(axis=1) # LogisticRegression is sensitive to NaNs and infinities
             .drop(columns=InternalLabel.__values__(), errors="ignore") # Ensure 'attack_category' and 'target_label' are not in X
         )
-
-        y = y_train[InternalLabel.TARGET_LABEL.value]
+        y = dataset.y_train[InternalLabel.TARGET_LABEL.value]
 
         X_test_new = (
-            X_test
+            dataset.X_test
             .replace([np.inf, -np.inf], np.nan)
             .reindex(columns=X_train_new.columns)
         )
@@ -126,25 +138,29 @@ class DatasetFeatureSelector:
         
         return selected_df
 
-    def _variance_threshold(self, X_train: pd.DataFrame, X_test: pd.DataFrame, y_train: pd.DataSeries, y_test: pd.DataSeries, config_index: int) -> pd.DataFrame:
+    def _variance_threshold(self, dataset: Dataset, config_index: int) -> pd.DataFrame:
+
         self.logger.info("Using Variance Threshold to select features.")
 
+        params = self.config.data_manager.dataset[config_index].feature_selector.params
+        threshold = float(params.threshold) if params and hasattr(params, "threshold") else 0.0
+
         X_train_new = (
-            X_train
+            dataset.X_train
             .drop(columns=InternalLabel.__values__(), errors="ignore")
             .select_dtypes(include=np.number)  # Variance is only for numeric features
         )
+        X_train_new = X_train_new.replace([np.inf, -np.inf], np.nan).dropna(axis=1)
 
         X_test_new = (
-            X_test
+            dataset.X_test
             .drop(columns=InternalLabel.__values__(), errors="ignore")
             .select_dtypes(include=np.number)  # Variance is only for numeric features
         )
-
-        params = self.config.data_manager.dataset[config_index].feature_selector.params
-        threshold = 0.0
-        if params and hasattr(params, "threshold"):
-            threshold = float(params.threshold)
+        X_test_new = (
+            X_test_new.replace([np.inf, -np.inf], np.nan)
+            .reindex(columns=X_train_new.columns)
+        )
 
         selector = VarianceThreshold(threshold=threshold)
         selected_features = X_train_new.columns[selector.get_support()]
@@ -176,27 +192,34 @@ class DatasetFeatureSelector:
         # Reconstruct the DataFrame
         selected_df = pd.concat([X_train_selected, X_test_selected]).sort_index()
         # Add back non-numeric columns and labels that were dropped
-        non_numeric_cols = dataset.select_dtypes(exclude=np.number).columns
-        selected_df = pd.concat([selected_df, dataset[non_numeric_cols]], axis=1)
+        target = pd.concat([dataset.y_train, dataset.y_test]).reindex(selected_df.index)
+        
+        return pd.concat([selected_df, target], axis=1)
 
-        return selected_df
+    def _correlation_threshold(self, dataset: Dataset, config_index: int) -> pd.DataFrame:
 
-    def _correlation_threshold(self, X_train: pd.DataFrame, X_test: pd.DataFrame, y_train: pd.DataSeries, y_test: pd.DataSeries, config_index: int) -> pd.DataFrame:
         self.logger.info("Using Correlation Threshold to select features.")
 
-        y = dataset[InternalLabel.TARGET_LABEL.value]
-        X = dataset.drop(columns=InternalLabel.__values__(), errors="ignore")
-        X_numeric = X.select_dtypes(include=np.number)
-
         params = self.config.data_manager.dataset[config_index].feature_selector.params
-        threshold = 0.95
-        if params and hasattr(params, "threshold"):
-            threshold = float(params.threshold)
+        threshold = float(params.threshold) if params and hasattr(params, "threshold") else 0.95
+
+        y = dataset.y_train[InternalLabel.TARGET_LABEL.value]
+
+        X_train_new = dataset.X_train.drop(columns=InternalLabel.__values__(), errors="ignore")
+        X_test_new = dataset.X_test.drop(
+            columns=InternalLabel.__values__(), errors="ignore"
+        ).reindex(columns=X_train.columns)
+
+        X_numeric = X_train_new.select_dtypes(include=np.number)
 
         corr_matrix = X_numeric.corr().abs()
         upper_tri = corr_matrix.where(np.triu(np.ones(corr_matrix.shape), k=1).astype(bool))
         to_drop = [column for column in upper_tri.columns if any(upper_tri[column] > threshold)]
-        selected_features = X.columns.drop(to_drop)
+
+        selected_features = X_train_new.columns.drop(to_drop)
+
+        X_train_selected = X_train.loc[:, selected_features]
+        X_test_selected = X_test.loc[:, selected_features]
 
         self.logger.info(f"Dropped {len(to_drop)} highly correlated features (threshold={threshold}).")
         self.metadata["steps"].append(
@@ -208,8 +231,7 @@ class DatasetFeatureSelector:
             }
         )
 
-        selected_df = X[selected_features].copy()
-        selected_df[InternalLabel.ATTACK_CATEGORY.value] = dataset[InternalLabel.ATTACK_CATEGORY.value]
-        selected_df[InternalLabel.TARGET_LABEL.value] = y
-
-        return selected_df
+        selected_df = pd.concat([X_train_selected, X_test_selected]).sort_index()
+        targets = pd.concat([dataset.y_train, dataset.y_test]).reindex(selected_df.index)
+        
+        return pd.concat([selected_df, targets], axis=1)
