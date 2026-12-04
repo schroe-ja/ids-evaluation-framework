@@ -117,8 +117,8 @@ class DatasetPreprocessor:
                         processed_df = self._remove_single_value_columns(data, cols)
                     case PreprocessMethod.REMOVE_CLASS:
                         processed_df = self._remove_class(data, cols)
-                    case PreprocessMethod.REMOVE_ROWS:
-                        processed_df = self._remove_rows(data, cols)
+                    case PreprocessMethod.REMOVE_COLUMNS:
+                        processed_df = self._remove_columns(data, cols)
                     case PreprocessMethod.MIN_MAX:
                         processed_df = self._scale_min_max(data, cols)
                     case PreprocessMethod.STANDARD:
@@ -223,10 +223,10 @@ class DatasetPreprocessor:
         self.metadata["steps"].append({"action": "remove_single_value_columns", "columns": single_val_cols})
         return self._to_dataframe(df)
 
-    def _remove_rows(self, df: Dataset, columns: list[str]) -> pd.DataFrame:
+    def _remove_columns(self, df: Dataset, columns: list[str]) -> pd.DataFrame:
 
         if not columns:
-            self.logger.warning("Row removal skipped: no columns specified.")
+            self.logger.warning("Column removal skipped: no columns specified.")
             return self._to_dataframe(df)
 
         df.X_train = df.X_train.drop(columns=columns)

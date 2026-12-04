@@ -17,7 +17,7 @@ class PreprocessMethod(Enum):
     REMOVE_NAN_ROWS = "remove_nan_rows"
     REMOVE_SINGLE_VALUE_ROWS = "remove_single_value_rows"
     REMOVE_SINGLE_VALUE_COLUMNS = "remove_single_value_columns"
-    REMOVE_ROWS = "remove_rows"
+    REMOVE_COLUMNS = "remove_rows"
     REMOVE_CLASS = "remove_class"
 
     NONE = "none"
