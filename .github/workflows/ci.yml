@@ -28,6 +28,7 @@ jobs:
             url: https://pypi.org/p/ids-evaluation-framework
         permissions:
             id-token: write
+        needs: test
         steps:
             - uses: actions/checkout@v4
               with:
