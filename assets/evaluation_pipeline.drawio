@@ -1,0 +1,298 @@
+<mxfile host="embed.diagrams.net">
+  <diagram id="A1h7GIfii5Vu60xRsHRa" name="Seite-1">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="_bwwoO_du4-kczcn29U9-28" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="Evaluation Properties" vertex="1">
+          <mxGeometry height="130" width="381" x="284.5" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-29" parent="_bwwoO_du4-kczcn29U9-28" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;Usefulness&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="89" x="11" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-30" parent="_bwwoO_du4-kczcn29U9-28" style="rounded=0;whiteSpace=wrap;html=1;" value="Feasability" vertex="1">
+          <mxGeometry height="30" width="89" x="100" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-31" parent="_bwwoO_du4-kczcn29U9-28" style="rounded=0;whiteSpace=wrap;html=1;" value="Fairness" vertex="1">
+          <mxGeometry height="30" width="89" x="189" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-32" parent="_bwwoO_du4-kczcn29U9-28" style="rounded=0;whiteSpace=wrap;html=1;" value="Accuracy" vertex="1">
+          <mxGeometry height="30" width="89" x="278" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-33" parent="_bwwoO_du4-kczcn29U9-28" style="rounded=0;whiteSpace=wrap;html=1;" value="Central Configuaration" vertex="1">
+          <mxGeometry height="30" width="286.25" x="47.379999999999995" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-38" edge="1" parent="1" source="_bwwoO_du4-kczcn29U9-28" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="_bwwoO_du4-kczcn29U9-58" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="450" y="340" as="sourcePoint" />
+            <mxPoint x="369.5" y="205" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-58" parent="1" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="Evaluation Properties" vertex="1">
+          <mxGeometry height="540" width="930" x="10" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-39" parent="_bwwoO_du4-kczcn29U9-58" style="swimlane;swimlaneCorners=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=20;horizontalStack=0;html=1;fillColor=none;" value="Dataset Pipeline" vertex="1">
+          <mxGeometry height="120" width="680" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-44" parent="_bwwoO_du4-kczcn29U9-58" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=none;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="Dataset Constructor" vertex="1">
+          <mxGeometry height="40" width="89" x="110" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-45" parent="_bwwoO_du4-kczcn29U9-58" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=none;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="Dataset Splitter" vertex="1">
+          <mxGeometry height="40" width="89" x="230" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-46" parent="_bwwoO_du4-kczcn29U9-58" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=none;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="Feature Selector" vertex="1">
+          <mxGeometry height="40" width="89" x="350" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-47" parent="_bwwoO_du4-kczcn29U9-58" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=none;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="Dataset Preprocessor" vertex="1">
+          <mxGeometry height="40" width="89" x="470" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-48" parent="_bwwoO_du4-kczcn29U9-58" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=none;movable=1;resizable=1;rotatable=1;deletable=1;editable=1;locked=0;connectable=1;" value="Dataset Analysis" vertex="1">
+          <mxGeometry height="40" width="89" x="590" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-49" edge="1" parent="_bwwoO_du4-kczcn29U9-58" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="_bwwoO_du4-kczcn29U9-45" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="200" y="100" as="sourcePoint" />
+            <mxPoint x="80" y="55" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-50" edge="1" parent="_bwwoO_du4-kczcn29U9-58" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="320" y="100" as="sourcePoint" />
+            <mxPoint x="350" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-51" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-46" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="_bwwoO_du4-kczcn29U9-47" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="430" y="205" as="sourcePoint" />
+            <mxPoint x="460" y="205" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-52" edge="1" parent="_bwwoO_du4-kczcn29U9-58" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="559" y="100" as="sourcePoint" />
+            <mxPoint x="589" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-53" parent="_bwwoO_du4-kczcn29U9-58" style="rounded=0;whiteSpace=wrap;html=1;rotation=-90;" value="Raw Datasets" vertex="1">
+          <mxGeometry height="30" width="90" x="20" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-54" edge="1" parent="_bwwoO_du4-kczcn29U9-58" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="80" y="100" as="sourcePoint" />
+            <mxPoint x="110" y="100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-65" parent="_bwwoO_du4-kczcn29U9-58" style="swimlane;swimlaneCorners=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=20;horizontalStack=0;html=1;fillColor=none;" value="Evaluation Pipeline" vertex="1">
+          <mxGeometry height="120" width="680" x="20" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-101" edge="1" parent="_bwwoO_du4-kczcn29U9-65" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.25;entryY=1;entryDx=0;entryDy=0;dashed=1;" target="_bwwoO_du4-kczcn29U9-67" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="230" y="100" />
+            </Array>
+            <mxPoint x="350" y="100" as="sourcePoint" />
+            <mxPoint x="570" y="-10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-66" parent="_bwwoO_du4-kczcn29U9-58" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Training" vertex="1">
+          <mxGeometry height="30" width="120" x="70" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-67" parent="_bwwoO_du4-kczcn29U9-58" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Trained IDS Model" vertex="1">
+          <mxGeometry height="30" width="120" x="220" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-68" parent="_bwwoO_du4-kczcn29U9-58" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Testing" vertex="1">
+          <mxGeometry height="30" width="141" x="360" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-69" parent="_bwwoO_du4-kczcn29U9-58" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Adversarial Generator" vertex="1">
+          <mxGeometry height="30" width="120" x="381" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-70" parent="_bwwoO_du4-kczcn29U9-58" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;" value="Results" vertex="1">
+          <mxGeometry height="30" width="120" x="530" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-71" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-69" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.25;entryY=0;entryDx=0;entryDy=0;exitX=0.115;exitY=1.005;exitDx=0;exitDy=0;" target="_bwwoO_du4-kczcn29U9-68" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="310" y="250" as="sourcePoint" />
+            <mxPoint x="360" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-72" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-68" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="_bwwoO_du4-kczcn29U9-70" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="310" y="250" as="sourcePoint" />
+            <mxPoint x="360" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-73" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-66" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="_bwwoO_du4-kczcn29U9-70" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="130" y="300" />
+              <mxPoint x="560" y="300" />
+            </Array>
+            <mxPoint x="310" y="250" as="sourcePoint" />
+            <mxPoint x="360" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-74" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-66" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="_bwwoO_du4-kczcn29U9-67" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="310" y="250" as="sourcePoint" />
+            <mxPoint x="360" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-75" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-67" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="_bwwoO_du4-kczcn29U9-68" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="265" />
+            </Array>
+            <mxPoint x="310" y="250" as="sourcePoint" />
+            <mxPoint x="360" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-76" parent="_bwwoO_du4-kczcn29U9-58" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="Metrics &amp;amp; Reporting Pipeline" vertex="1">
+          <mxGeometry height="210" width="680" x="20" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-77" parent="_bwwoO_du4-kczcn29U9-58" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;" value="ML Metrics" vertex="1">
+          <mxGeometry height="104" width="270" x="60" y="373" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-78" parent="_bwwoO_du4-kczcn29U9-77" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="Confusion Matrix, Accuracy, Precision, Recall" vertex="1">
+          <mxGeometry height="26" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-79" parent="_bwwoO_du4-kczcn29U9-77" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="F1-Score" vertex="1">
+          <mxGeometry height="26" width="270" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-80" parent="_bwwoO_du4-kczcn29U9-77" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="ROC-AUC" vertex="1">
+          <mxGeometry height="26" width="270" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-81" parent="_bwwoO_du4-kczcn29U9-58" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=none;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;html=1;" value="Domain Metrics (Application-Specific)" vertex="1">
+          <mxGeometry height="130" width="270" x="340" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-82" parent="_bwwoO_du4-kczcn29U9-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="System-Resources" vertex="1">
+          <mxGeometry height="26" width="270" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-83" parent="_bwwoO_du4-kczcn29U9-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="MTTD, FPPV" vertex="1">
+          <mxGeometry height="26" width="270" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-84" parent="_bwwoO_du4-kczcn29U9-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="Intrusion Detection Capability" vertex="1">
+          <mxGeometry height="26" width="270" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-85" parent="_bwwoO_du4-kczcn29U9-81" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="Model Retrain Cost" vertex="1">
+          <mxGeometry height="26" width="270" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-86" parent="_bwwoO_du4-kczcn29U9-58" style="swimlane;swimlaneCorners=1;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=20;horizontalStack=0;html=1;fillColor=none;" value="Evaluation Pipeline" vertex="1">
+          <mxGeometry height="160" width="660" x="30" y="353" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-111" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-87" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;dashPattern=8 8;strokeWidth=2;" target="_bwwoO_du4-kczcn29U9-104" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-87" parent="_bwwoO_du4-kczcn29U9-58" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;rotation=-90;" value="Metric Analysis" vertex="1">
+          <mxGeometry height="30" width="120" x="595" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-88" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-77" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="_bwwoO_du4-kczcn29U9-87" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.0096" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="503" />
+              <mxPoint x="630" y="503" />
+              <mxPoint x="630" y="455" />
+            </Array>
+            <mxPoint x="320" y="383" as="sourcePoint" />
+            <mxPoint x="650" y="455.0000000000002" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-89" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-83" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="_bwwoO_du4-kczcn29U9-87" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="320" y="383" as="sourcePoint" />
+            <mxPoint x="650" y="425" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-92" parent="_bwwoO_du4-kczcn29U9-58" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="Prepared Datasets" vertex="1">
+          <mxGeometry height="80" width="190" x="720" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-93" parent="_bwwoO_du4-kczcn29U9-92" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;Training&amp;nbsp;&lt;/div&gt;&lt;div&gt;Data&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="70" x="10" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-94" parent="_bwwoO_du4-kczcn29U9-92" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;Test&amp;nbsp;&lt;/div&gt;&lt;div&gt;Data&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="70" x="105" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-95" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-47" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" target="_bwwoO_du4-kczcn29U9-92" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="514.5" y="50" />
+              <mxPoint x="815" y="50" />
+            </Array>
+            <mxPoint x="660" y="250" as="sourcePoint" />
+            <mxPoint x="710" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-96" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-93" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" target="_bwwoO_du4-kczcn29U9-66" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <Array as="points">
+              <mxPoint x="765" y="170" />
+              <mxPoint x="130" y="170" />
+            </Array>
+            <mxPoint x="660" y="250" as="sourcePoint" />
+            <mxPoint x="710" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-98" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-94" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;" target="_bwwoO_du4-kczcn29U9-69" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.002" as="geometry">
+            <Array as="points">
+              <mxPoint x="860" y="170" />
+              <mxPoint x="441" y="170" />
+            </Array>
+            <mxPoint x="660" y="250" as="sourcePoint" />
+            <mxPoint x="710" y="200" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-100" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-76" style="endArrow=classic;startArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;" target="_bwwoO_du4-kczcn29U9-70" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.0324" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="290" />
+              <mxPoint x="590" y="290" />
+            </Array>
+            <mxPoint x="540" y="230" as="sourcePoint" />
+            <mxPoint x="590" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-102" parent="_bwwoO_du4-kczcn29U9-58" style="swimlane;swimlaneCorners=1;whiteSpace=wrap;html=1;" value="&lt;div&gt;Report&amp;nbsp;(ISO 27004)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="205" width="150" x="740" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-103" parent="_bwwoO_du4-kczcn29U9-102" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;Dataset&amp;nbsp;&lt;/div&gt;&lt;div&gt;Report&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="70" x="40" y="35" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-104" parent="_bwwoO_du4-kczcn29U9-102" style="rounded=0;whiteSpace=wrap;html=1;direction=south;" value="IDS&amp;nbsp;&lt;div&gt;Report&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="70" x="40" y="155" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-106" parent="_bwwoO_du4-kczcn29U9-102" style="rounded=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;Evaluation&amp;nbsp;&lt;/div&gt;&lt;div&gt;Summary&lt;/div&gt;" vertex="1">
+          <mxGeometry height="30" width="70" x="40" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-107" edge="1" parent="_bwwoO_du4-kczcn29U9-102" source="_bwwoO_du4-kczcn29U9-104" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="_bwwoO_du4-kczcn29U9-106" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-410" y="100" as="sourcePoint" />
+            <mxPoint x="-360" y="50" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-108" edge="1" parent="_bwwoO_du4-kczcn29U9-102" source="_bwwoO_du4-kczcn29U9-103" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="_bwwoO_du4-kczcn29U9-106" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="-410" y="100" as="sourcePoint" />
+            <mxPoint x="-360" y="50" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-109" edge="1" parent="_bwwoO_du4-kczcn29U9-58" source="_bwwoO_du4-kczcn29U9-48" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=8 8;strokeWidth=2;" target="_bwwoO_du4-kczcn29U9-103" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.1033" as="geometry">
+            <Array as="points">
+              <mxPoint x="634.5" y="240" />
+              <mxPoint x="710" y="240" />
+              <mxPoint x="710" y="260" />
+            </Array>
+            <mxPoint x="540" y="240" as="sourcePoint" />
+            <mxPoint x="590" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_bwwoO_du4-kczcn29U9-99" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.115;entryY=0.05;entryDx=0;entryDy=0;dashed=1;" target="_bwwoO_du4-kczcn29U9-68" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="380" y="380" as="sourcePoint" />
+            <mxPoint x="790" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
