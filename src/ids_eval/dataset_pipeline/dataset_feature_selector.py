@@ -84,7 +84,7 @@ class DatasetFeatureSelector:
             ).dropna(axis=1 # LogisticRegression is sensitive to NaNs and infinities
             ).drop(columns=InternalLabel.__values__(), errors="ignore") # Ensure 'attack_category' and 'target_label' are not in X
         
-        y = dataset.y_train[InternalLabel.TARGET_LABEL.value]
+        y = dataset.y_train
 
         X_test_new = dataset.X_test.replace(
             [np.inf, -np.inf], np.nan
@@ -127,10 +127,13 @@ class DatasetFeatureSelector:
 
         # Reconstruct the DataFrame with selected features and original labels
         selected_df = pd.concat([X_train_selected, X_test_selected]).sort_index()
-        target = pd.concat([y, dataset.y_test]).reindex(selected_df.index)
+
+        target = pd.concat([dataset.y_train, dataset.y_test]).reindex(selected_df.index)
 
         selected_df = pd.concat([selected_df, target], axis=1)
-        
+        selected_df["_split"] = "train"
+        selected_df.loc[X_test_selected.index, "_split"] = "test"
+
         return selected_df
 
     def _variance_threshold(self, dataset: Dataset, config_index: int) -> pd.DataFrame:
@@ -142,16 +145,14 @@ class DatasetFeatureSelector:
 
         X_train_new = dataset.X_train.drop(
             columns=InternalLabel.__values__(), errors="ignore"
-            ).select_dtypes(include=np.number)  # Variance is only for numeric features
+        ).select_dtypes(include=np.number)  # Variance is only for numeric features
         
         X_train_new = X_train_new.replace([np.inf, -np.inf], np.nan).dropna(axis=1)
 
         X_test_new = dataset.X_test.drop(
             columns=InternalLabel.__values__(), errors="ignore"
-            ).select_dtypes(include=np.number)  # Variance is only for numeric features
-        X_test_new = X_test_new.replace(
-            [np.inf, -np.inf], np.nan
-            ).reindex(columns=X_train_new.columns)
+        ).select_dtypes(include=np.number)  # Variance is only for numeric features
+        X_test_new = X_test_new.replace([np.inf, -np.inf], np.nan).reindex(columns=X_train_new.columns)
 
         selector = VarianceThreshold(threshold=threshold)
         X_train_array = selector.fit_transform(X_train_new)
@@ -181,10 +182,14 @@ class DatasetFeatureSelector:
 
         # Reconstruct the DataFrame
         selected_df = pd.concat([X_train_selected, X_test_selected]).sort_index()
-        # Add back non-numeric columns and labels that were dropped
+
         target = pd.concat([dataset.y_train, dataset.y_test]).reindex(selected_df.index)
-        
-        return pd.concat([selected_df, target], axis=1)
+
+        selected_df = pd.concat([selected_df, target], axis=1)
+        selected_df["_split"] = "train"
+        selected_df.loc[X_test_selected.index, "_split"] = "test"
+
+        return selected_df
 
     def _correlation_threshold(self, dataset: Dataset, config_index: int) -> pd.DataFrame:
 
@@ -192,8 +197,6 @@ class DatasetFeatureSelector:
 
         params = self.config.data_manager.dataset[config_index].feature_selector.params
         threshold = float(params.threshold) if params and hasattr(params, "threshold") else 0.95
-
-        y = dataset.y_train[InternalLabel.TARGET_LABEL.value]
 
         X_train_new = dataset.X_train.drop(columns=InternalLabel.__values__(), errors="ignore")
         X_test_new = dataset.X_test.drop(
@@ -222,6 +225,11 @@ class DatasetFeatureSelector:
         )
 
         selected_df = pd.concat([X_train_selected, X_test_selected]).sort_index()
-        targets = pd.concat([dataset.y_train, dataset.y_test]).reindex(selected_df.index)
-        
-        return pd.concat([selected_df, targets], axis=1)
+
+        target = pd.concat([dataset.y_train, dataset.y_test]).reindex(selected_df.index)
+
+        selected_df = pd.concat([selected_df, target], axis=1)
+        selected_df["_split"] = "train"
+        selected_df.loc[X_test_selected.index, "_split"] = "test"
+
+        return selected_df

@@ -64,6 +64,7 @@ class DataManager:
             "splitter": splitter.metadata,
         }
         analyser.report(all_metadata, datasets, splits)
+        
         self.logger.info("Dataset analysis and reporting complete.")
         self.logger.info("Data preparation pipeline finished successfully.")
 

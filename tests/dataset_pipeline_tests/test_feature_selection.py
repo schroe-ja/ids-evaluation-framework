@@ -38,8 +38,8 @@ class TestFeatureSelection(unittest.TestCase):
         X_test = pd.DataFrame(test_images, columns=feature_names, index=test_index)
 
         target_col = InternalLabel.TARGET_LABEL.value
-        y_train = pd.DataFrame({target_col: labels_train[:200]}, index=train_index)
-        y_test = pd.DataFrame({target_col: labels_test[:50]}, index=test_index)
+        y_train = pd.Series(labels_train[:200], index=train_index, name=target_col)
+        y_test = pd.Series(labels_test[:50], index=test_index, name=target_col)
 
         dataset = Dataset(
             X_train=X_train,
@@ -85,7 +85,7 @@ class TestFeatureSelection(unittest.TestCase):
         self.assertIn(fsrc.target_col, fsrc.result.columns)
         self.assertTrue(fsrc.result.index.is_unique)
 
-        expected_target = pd.concat([dataset.y_train, dataset.y_test])[target_col].reindex(result.index)
+        expected_target = pd.concat([dataset.y_train, dataset.y_test]).reindex(result.index)
         pd.testing.assert_series_equal(result[target_col], expected_target)
         
         step = selector_instance.metadata["steps"][-1]
