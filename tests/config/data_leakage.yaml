@@ -1,0 +1,36 @@
+general:
+    name: "test_data_leakage"
+    description: "Test the dataset pipeline for data leakage."
+    seed: 42
+
+data_manager:
+    dataset:
+        -   name: "MNIST"
+
+            constructor:
+                base_path: "tests/data/"
+
+                subfiles:
+                    -   name: "MNIST"
+                        subpath: "mnist.csv"
+                        label_column: "target_label"
+                        benign_labels: ["0"]
+
+            preprocess:
+                -   method: "min_max"
+                    columns: []
+                    auto_columns: true
+
+            feature_selector:
+                method: "logistic_regression"
+                params:
+                    penalty: "l2"
+                    C: 1.0
+                    solver: "lbfgs"
+                    max_iter: 500
+                    threshold: 0.01
+
+    split:
+        method: "intra"
+        test_size: 0.2
+        target_column: "target_label"
