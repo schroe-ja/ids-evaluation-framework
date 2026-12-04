@@ -1,6 +1,6 @@
 [project]
 name = "ids-evaluation-framework"
-version = "1.0.1"
+version = "1.0.2"
 description = "A framework for evaluating intrusion detection systems for IoT botnets."
 authors = [
     { name = "Jan Schröder", email = "schroeder.jan@protonmail.com" },
