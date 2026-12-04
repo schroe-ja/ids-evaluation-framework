@@ -1,7 +1,8 @@
+import unittest
+
 from plugin_static_metric.pr_auc_metric import PrAucMetric
 from plugin_static_metric.robustness_index_metric import RobustnessIndexMetric
 
-import unittest
 
 class TestStaticMetrics(unittest.TestCase):
     def test_pr_auc_average_precision(self) -> None:

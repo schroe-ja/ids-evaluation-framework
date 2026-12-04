@@ -3,6 +3,7 @@ import subprocess
 import sys
 import unittest
 
+
 class TestSetup(unittest.TestCase):
     def test_numpy_import(self) -> None:
         numpy_spec = importlib.util.find_spec("numpy")

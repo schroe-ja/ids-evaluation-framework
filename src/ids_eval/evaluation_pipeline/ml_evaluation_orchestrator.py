@@ -6,6 +6,7 @@ import pandas as pd
 from pandas import DataFrame, Series
 
 from ids_eval.adversarial_pipeline.adversarial_generator import AdversarialGenerator
+from ids_eval.adversarial_pipeline.robustness_sweep import RobustnessSweepRunner
 from ids_eval.dto.evaluation_config import MlModelConfig
 from ids_eval.dto.run_config import RunConfig
 from ids_eval.enumeration.split_method import SplitMethod
@@ -14,7 +15,6 @@ from ids_eval.evaluation_pipeline.testing_evaluation import TestingEvaluation
 from ids_eval.evaluation_pipeline.training_evaluation import TrainingEvaluation
 from ids_eval.interface.abstract_ids_connector import AbstractIDSConnector
 from ids_eval.interface.abstract_runtime_metric import AbstractRuntimeMetric
-from ids_eval.adversarial_pipeline.robustness_sweep import RobustnessSweepRunner
 
 # A single split of data into training and testing sets
 Split = Tuple[DataFrame, DataFrame, Series, Series]

@@ -38,7 +38,7 @@ class AdversarialGenerator:
         override_params: dict[str, Any] | None = None,
         only_plugin: str | None = None,
     ) -> dict[str, pd.DataFrame]:
-        
+
         if not self.is_enabled():
             return {}
 

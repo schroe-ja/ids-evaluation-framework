@@ -5,6 +5,7 @@ import pandas as pd
 
 from ids_eval.data.dataset import Dataset
 
+
 @dataclass
 class FeatureSelectionResultCheck:
     feature_names: list[str]

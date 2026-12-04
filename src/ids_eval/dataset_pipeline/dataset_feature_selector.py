@@ -7,8 +7,8 @@ import pandas as pd
 from sklearn.feature_selection import SelectFromModel, VarianceThreshold
 from sklearn.linear_model import LogisticRegression
 
-from ids_eval.dto.run_config import RunConfig
 from ids_eval.data.dataset import Dataset
+from ids_eval.dto.run_config import RunConfig
 from ids_eval.enumeration.feature_selection_method import FeatureSelectionMethod
 from ids_eval.enumeration.internal_label import InternalLabel
 
@@ -20,10 +20,10 @@ class DatasetFeatureSelector:
         self.config: RunConfig = config
         self.metadata = {"steps": []}
         self.logger = logging.getLogger(__name__)
-    
+
     @staticmethod
     def _load_dataset(dataset: pd.DataFrame) -> Dataset:
-        
+
         X_train, X_test, y_train, y_test = dataset
 
         return Dataset(
@@ -34,15 +34,15 @@ class DatasetFeatureSelector:
         )
 
     def select_features(self, datasets: list[pd.DataFrame]) -> list[pd.DataFrame]:
-        
+
         processed_datasets = []
 
         for i, dataset in enumerate(datasets):
-            
+
             conf_dataset = self.config.data_manager.dataset[i]
             config = conf_dataset.feature_selector
             fs_method = conf_dataset.feature_selector.method == FeatureSelectionMethod.NONE
-            
+
             if (not config or fs_method):
                 ds_name = conf_dataset.name
                 self.logger.warning(f"No feature selector defined for dataset {ds_name}. Skipping.")
@@ -51,7 +51,7 @@ class DatasetFeatureSelector:
                 continue
 
             self.logger.info(f"Applying feature selection method '{config.method.value}' to dataset {i}.")
-            
+
             data = self._load_dataset(dataset)
 
             match config.method:
@@ -68,7 +68,7 @@ class DatasetFeatureSelector:
             processed_datasets.append(processed_dataset)
 
         self.logger.info("Feature selection completed for all datasets.")
-        
+
         return processed_datasets
 
     def _logistic_regression(self, dataset: Dataset, config_index: int) -> pd.DataFrame:
@@ -83,7 +83,7 @@ class DatasetFeatureSelector:
             [np.inf, -np.inf], np.nan
             ).dropna(axis=1 # LogisticRegression is sensitive to NaNs and infinities
             ).drop(columns=InternalLabel.__values__(), errors="ignore") # Ensure 'attack_category' and 'target_label' are not in X
-        
+
         y = dataset.y_train
 
         X_test_new = dataset.X_test.replace(
@@ -146,7 +146,7 @@ class DatasetFeatureSelector:
         X_train_new = dataset.X_train.drop(
             columns=InternalLabel.__values__(), errors="ignore"
         ).select_dtypes(include=np.number)  # Variance is only for numeric features
-        
+
         X_train_new = X_train_new.replace([np.inf, -np.inf], np.nan).dropna(axis=1)
 
         X_test_new = dataset.X_test.drop(

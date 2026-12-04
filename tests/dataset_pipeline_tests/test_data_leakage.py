@@ -1,22 +1,18 @@
 import pickle
 import unittest
-import copy
-
-import pandas as pd
-import numpy as np
-
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+
+import numpy as np
+import pandas as pd
 from tensorflow.keras.datasets import mnist
 
 from ids_eval.dataset_pipeline.data_manager import DataManager
-from ids_eval.data.dataset import Dataset
-from ids_eval.enumeration.internal_label import InternalLabel
-from ids_eval.dto.run_config import RunConfig
 from ids_eval.dataset_pipeline.dataset_constructor import DatasetConstructor
 from ids_eval.dataset_pipeline.dataset_splitter import DatasetSplitter
 from ids_eval.run_config_pipeline.config_manager import ConfigManager
+
 
 class TestDataLeakage(unittest.TestCase):
     def setUp(self) -> None:
@@ -27,7 +23,7 @@ class TestDataLeakage(unittest.TestCase):
         self.config = ConfigManager(Path("tests/config/data_leakage.yaml")).load()
         self.config.general.seed = self.seed
         self.config.general.name = "test_data_leakage"
-    
+
     def _load_test_data(self) -> pd.DataFrame:
 
         (images_train, labels_train), (images_test, labels_test) = mnist.load_data()
@@ -56,7 +52,7 @@ class TestDataLeakage(unittest.TestCase):
         )
 
         return manipulated
-    
+
     def _calculate_result(self, original: pd.DataFrame, manipulated: pd.DataFrame) -> None:
 
         split = "_split"
@@ -92,7 +88,7 @@ class TestDataLeakage(unittest.TestCase):
 
         # Ensure that the manipulation actually affects the test data
         self.assertFalse(original_test.equals(manipulated_test))
-    
+
     def _run_pipeline(self, dataset: pd.DataFrame) -> pd.DataFrame:
 
         config = self.config.model_copy(deep=True)
@@ -118,7 +114,7 @@ class TestDataLeakage(unittest.TestCase):
         self.assertEqual(len(results), 1)
 
         return results[0]
-    
+
     def test_data_leakage(self) -> None:
 
         dataset = self._load_test_data()

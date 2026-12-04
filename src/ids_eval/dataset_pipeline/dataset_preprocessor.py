@@ -11,8 +11,8 @@ from sklearn.preprocessing import (
     StandardScaler,
 )
 
-from ids_eval.dto.run_config import RunConfig
 from ids_eval.data.dataset import Dataset
+from ids_eval.dto.run_config import RunConfig
 from ids_eval.enumeration.internal_label import InternalLabel
 from ids_eval.enumeration.preprocess_method import PreprocessMethod
 
@@ -26,7 +26,7 @@ class DatasetPreprocessor:
         self.scalers = {}
         self.encoders = {}
         self.logger = logging.getLogger(__name__)
-    
+
     def _load_dataset(self, dataset: pd.DataFrame) -> Dataset:
 
         target_col = self.config.data_manager.split.target_column
@@ -40,7 +40,7 @@ class DatasetPreprocessor:
             y_train=train_df[target_col],
             y_test=test_df[target_col]
         )
-    
+
     @staticmethod
     def _to_dataframe(data: Dataset) -> pd.DataFrame:
 
@@ -51,7 +51,7 @@ class DatasetPreprocessor:
         test["_split"] = "test"
 
         processed_df = pd.concat([train, test], axis=0).sort_index()
-    
+
         return processed_df
 
     def preprocess(self, datasets: list[pd.DataFrame]) -> list[pd.DataFrame]:
@@ -173,8 +173,8 @@ class DatasetPreprocessor:
             self.logger.info(f"No rows found with classes: {classes}")
 
         self.metadata["steps"].append({
-            "action": "remove_class", 
-            "classes": classes, 
+            "action": "remove_class",
+            "classes": classes,
             "removed_rows": removed_count,
             "removed_train": removed_train,
             "removed_test": removed_test
@@ -199,9 +199,9 @@ class DatasetPreprocessor:
         dedup_count = dedup_train + dedup_test
         if dedup_count:
             self.logger.info(f"Removed {dedup_count} duplicated rows.")
-        
+
         self.metadata["steps"].append({
-            "action": "remove_duplicate_rows", 
+            "action": "remove_duplicate_rows",
             "count": dedup_count,
             "dedup_train": dedup_train,
             "dedup_test": dedup_test
@@ -215,7 +215,7 @@ class DatasetPreprocessor:
         if single_val_cols:
             df.X_train.drop(columns=single_val_cols, inplace=True)
             df.X_test.drop(columns=single_val_cols, inplace=True)
-            
+
             assert df.X_train.columns.equals(df.X_test.columns)
 
             self.logger.info(f"Removing {len(single_val_cols)} single-value columns: {single_val_cols}.")
@@ -276,7 +276,7 @@ class DatasetPreprocessor:
             mapping = dict(zip(le.classes_, range(len(le.classes_))))
 
             df.X_test[col] = df.X_test[col].map(mapping).fillna(-1).astype(int)
-            
+
 
         self.logger.info(f"Encoded {len(columns)} columns using label encoding.")
         self.metadata["steps"].append({"action": "encode", "columns": columns, "type": "label_encoding"})

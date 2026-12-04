@@ -1,7 +1,8 @@
-from typing import Any
-import numpy as np
 from pathlib import Path
+from typing import Any
+
 import matplotlib.pyplot as plt
+import numpy as np
 from sklearn.metrics import PrecisionRecallDisplay, average_precision_score
 
 from ids_eval.dto.metric_config import MetricMetadata

@@ -7,7 +7,6 @@ from typing import Any, Callable
 import pandas as pd
 from sklearn.metrics import accuracy_score
 
-
 AttackGenerateFn = Callable[[float], pd.DataFrame]
 PredictFn = Callable[[pd.DataFrame], Any]
 

@@ -36,7 +36,7 @@ class JunkDataAttack(AbstractAdversarialAttack):
         Goodfellow et al. (2015): Explaining and Harnessing Adversarial Examples
         https://arxiv.org/abs/1412.6572
 
-        This attack is a baseline attack where simple noise is added. 
+        This attack is a baseline attack where simple noise is added.
         The theory behind it is mathematically explained in the FGSM paper.
         """
         self.target_features = params.get("target_features", [])

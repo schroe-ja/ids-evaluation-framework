@@ -7,14 +7,15 @@ from ids_eval.dto.feature_selection_config import (
     LogisticRegressionConfig,
     VarianceThresholdConfig,
 )
+from ids_eval.dto.label_config import TimeWindow
+from ids_eval.dto.nfstream_config import NFStreamConfig
 from ids_eval.dto.split_benign_train_config import SplitBenignTrainConfig
 from ids_eval.dto.split_kfold_config import SplitKFoldConfig
 from ids_eval.dto.split_timestamp_config import SplitTimestampConfig
 from ids_eval.enumeration.feature_selection_method import FeatureSelectionMethod
 from ids_eval.enumeration.preprocess_method import PreprocessMethod
 from ids_eval.enumeration.split_method import SplitMethod
-from ids_eval.dto.nfstream_config import NFStreamConfig
-from ids_eval.dto.label_config import TimeWindow
+
 
 class SubfileConfig(BaseModel):
     """Configuration for a single subfile within a dataset."""

@@ -6,9 +6,9 @@ import pickle
 
 from ids_eval.dataset_pipeline.dataset_analyser import DatasetAnalyser
 from ids_eval.dataset_pipeline.dataset_constructor import DatasetConstructor
+from ids_eval.dataset_pipeline.dataset_feature_selector import DatasetFeatureSelector
 from ids_eval.dataset_pipeline.dataset_preprocessor import DatasetPreprocessor
 from ids_eval.dataset_pipeline.dataset_splitter import DatasetSplitter
-from ids_eval.dataset_pipeline.dataset_feature_selector import DatasetFeatureSelector
 from ids_eval.dto.run_config import RunConfig
 from ids_eval.run_config_pipeline.config_manager import ConfigManager
 
@@ -50,7 +50,7 @@ class DataManager:
         datasets = preprocessor.preprocess(datasets)
         self.logger.info("Preprocessing complete.")
         gc.collect()
-        
+
         # --- 5. Save Processed Data ---
         self._save_processed_data(datasets)
 
@@ -64,7 +64,7 @@ class DataManager:
             "splitter": splitter.metadata,
         }
         analyser.report(all_metadata, datasets, splits)
-        
+
         self.logger.info("Dataset analysis and reporting complete.")
         self.logger.info("Data preparation pipeline finished successfully.")
 

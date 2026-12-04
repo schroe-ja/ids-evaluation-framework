@@ -1,17 +1,16 @@
 import logging
 import unittest
-
 from types import SimpleNamespace
 
 import numpy as np
 import pandas as pd
 from tensorflow.keras.datasets import mnist
 
-from ids_eval.enumeration.internal_label import InternalLabel
 from ids_eval.data.dataset import Dataset
 from ids_eval.dataset_pipeline.dataset_feature_selector import DatasetFeatureSelector
-
+from ids_eval.enumeration.internal_label import InternalLabel
 from tests.data.feature_selection import FeatureSelectionResultCheck
+
 
 class TestFeatureSelection(unittest.TestCase):
     def setUp(self) -> None:
@@ -33,7 +32,7 @@ class TestFeatureSelection(unittest.TestCase):
         feature_names = [f"pixel_{i}" for i in range(train_images.shape[1])]
         train_index = range(200)
         test_index = range(200, 250)
-    
+
         X_train = pd.DataFrame(train_images, columns=feature_names, index=train_index)
         X_test = pd.DataFrame(test_images, columns=feature_names, index=test_index)
 
@@ -49,9 +48,9 @@ class TestFeatureSelection(unittest.TestCase):
         )
 
         return dataset, feature_names, target_col
-    
+
     def _make_selector_instance(self, params):
-        
+
         config = SimpleNamespace(
             data_manager=SimpleNamespace(
                 dataset=[
@@ -69,7 +68,7 @@ class TestFeatureSelection(unittest.TestCase):
         selector_instance.metadata = {"steps": []}
 
         return selector_instance
-    
+
     def _calculate_result(self, fsrc: FeatureSelectionResultCheck) -> None:
 
         selected_count = "selected_count" if fsrc.sc else "dropped_count"
@@ -87,7 +86,7 @@ class TestFeatureSelection(unittest.TestCase):
 
         expected_target = pd.concat([dataset.y_train, dataset.y_test]).reindex(result.index)
         pd.testing.assert_series_equal(result[target_col], expected_target)
-        
+
         step = selector_instance.metadata["steps"][-1]
         self.assertEqual(step["action"], fsrc.fsl)
         self.assertEqual(step[selected_count], len(step[selected_features]))
@@ -104,7 +103,7 @@ class TestFeatureSelection(unittest.TestCase):
     Feature test functions start here
     """
     def test_logistic_regression(self) -> None:
-        
+
         dataset, feature_names, target_col = self._load_test_data()
 
         params = SimpleNamespace(
@@ -127,7 +126,7 @@ class TestFeatureSelection(unittest.TestCase):
             selector_instance=selector_instance,
             fsl="logistic_regression_feature_selection",
         ))
-    
+
     def test_variance_threshold(self) -> None:
 
         dataset, feature_names, target_col = self._load_test_data()
