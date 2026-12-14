@@ -80,12 +80,23 @@ class TestFeatureSelection(unittest.TestCase):
         selector_instance = fsrc.selector_instance
         feature_names = fsrc.feature_names
 
-        self.assertEqual(len(result), len(dataset.X_train) + len(dataset.X_test))
-        self.assertIn(fsrc.target_col, fsrc.result.columns)
-        self.assertTrue(fsrc.result.index.is_unique)
+        X_train, X_test, y_train, y_test = result
 
-        expected_target = pd.concat([dataset.y_train, dataset.y_test]).reindex(result.index)
-        pd.testing.assert_series_equal(result[target_col], expected_target)
+        self.assertEqual(len(X_train), len(dataset.X_train))
+        self.assertEqual(len(X_test), len(dataset.X_test))
+        self.assertEqual(len(y_train), len(dataset.y_train))
+        self.assertEqual(len(y_test), len(dataset.y_test))
+        pd.testing.assert_index_equal(X_train.columns, X_test.columns)
+
+        self.assertTrue(X_train.index.is_unique)
+        self.assertTrue(X_test.index.is_unique)
+        pd.testing.assert_index_equal(X_train.index, y_train.index)
+        pd.testing.assert_index_equal(X_test.index, y_test.index)
+
+        pd.testing.assert_series_equal(y_train, dataset.y_train)
+        pd.testing.assert_series_equal(y_test, dataset.y_test)
+
+        self.assertNotIn(target_col, X_train.columns)
 
         step = selector_instance.metadata["steps"][-1]
         self.assertEqual(step["action"], fsrc.fsl)
@@ -95,9 +106,9 @@ class TestFeatureSelection(unittest.TestCase):
         recorded_features = set(step[selected_features])
 
         if fsrc.sf:  # selected_features
-            self.assertTrue(recorded_features.issubset(result.columns))
+            self.assertEqual(recorded_features, set(X_train.columns))
         else:   # dropped_features
-            self.assertTrue(recorded_features.isdisjoint(result.columns))
+            self.assertTrue(recorded_features.isdisjoint(X_train.columns))
 
     """
     Feature test functions start here

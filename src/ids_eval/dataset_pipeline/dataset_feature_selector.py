@@ -117,13 +117,11 @@ class DatasetFeatureSelector:
         X_test_selected = X_test_new.loc[:, selected_features]
 
         self.logger.info(f"Selected {len(selected_features)} features using Logistic Regression.")
-        self.metadata["steps"].append(
-            {
-                "action": "logistic_regression_feature_selection",
-                "selected_count": len(selected_features),
-                "selected_features": selected_features,
-            }
-        )
+        self.metadata["steps"].append({
+            "action": "logistic_regression_feature_selection",
+            "selected_count": len(selected_features),
+            "selected_features": selected_features,
+        })
 
         # Reconstruct the DataFrame with selected features and original labels
         return X_train_selected, X_test_selected, dataset.y_train, dataset.y_test
@@ -161,16 +159,15 @@ class DatasetFeatureSelector:
 
         self.logger.info(f"Selected {len(selected_features)} features using VarianceThreshold with threshold={threshold}.")
 
-        self.metadata["steps"].append(
-            {
-                "action": "variance_threshold_feature_selection",
-                "selected_count": len(selected_features),
-                "selected_features": selected_features,
-                "dropped_features": dropped,
-                "threshold": threshold,
-            }
-        )
+        self.metadata["steps"].append({
+            "action": "variance_threshold_feature_selection",
+            "selected_count": len(selected_features),
+            "selected_features": selected_features,
+            "dropped_features": dropped,
+            "threshold": threshold,
+        })
 
+        # Reconstruct the DataFrame with selected features and original labels
         return X_train_selected, X_test_selected, dataset.y_train, dataset.y_test
 
     def _correlation_threshold(self, dataset: Dataset, config_index: int) -> pd.DataFrame:
@@ -197,13 +194,11 @@ class DatasetFeatureSelector:
         X_test_selected = X_test_new.loc[:, selected_features]
 
         self.logger.info(f"Dropped {len(to_drop)} highly correlated features (threshold={threshold}).")
-        self.metadata["steps"].append(
-            {
-                "action": "correlation_threshold_feature_selection",
-                "dropped_count": len(to_drop),
-                "dropped_features": to_drop,
-                "threshold": threshold,
-            }
-        )
+        self.metadata["steps"].append({
+            "action": "correlation_threshold_feature_selection",
+            "dropped_count": len(to_drop),
+            "dropped_features": to_drop,
+            "threshold": threshold,
+        })
 
         return X_train_selected, X_test_selected, dataset.y_train, dataset.y_test

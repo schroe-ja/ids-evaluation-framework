@@ -24,6 +24,20 @@ class DatasetAnalyser:
     def __init__(self, config: RunConfig):
         self.config = config
         self.logger = logging.getLogger(__name__)
+    
+    @staticmethod
+    def _to_dataframe(split: tuple, target_col: str) -> pd.DataFrame:
+        X_train, X_test, y_train, y_test = split
+    
+        train = X_train.copy()
+        train[target_col] = y_train.to_numpy()
+        train["_split"] = "train"
+    
+        test = X_test.copy()
+        test[target_col] = y_test.to_numpy()
+        test["_split"] = "test"
+
+        return pd.concat([train, test], axis=0)
 
     def report(
         self, all_metadata: dict, datasets: List[DataFrame], splits: Union[List[Split], List[Folds], None] = None
@@ -56,10 +70,12 @@ class DatasetAnalyser:
             dataset_name = self.config.data_manager.dataset[i].name
             target_col = self.config.data_manager.split.target_column
 
+            df = self._to_dataframe(df, target_col)
+
             # Basic statistics
             dataset_entry: Dict[str, Any] = {
                 "name": dataset_name,
-                "statistics": self._summarize_dataframe(df, target_col),
+                "statistics": self._summarize_dataframe(df, target_col)
             }
 
             # Add split information if available

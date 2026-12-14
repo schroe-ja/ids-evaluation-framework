@@ -14,7 +14,7 @@ from ids_eval.dataset_pipeline.dataset_splitter import DatasetSplitter
 from ids_eval.run_config_pipeline.config_manager import ConfigManager
 
 
-class TestDataLeakage(unittest.TestCase):
+class TestDatasetPipeline(unittest.TestCase):
     def setUp(self) -> None:
         self.seed = 42
         self.train_size = 200
@@ -53,41 +53,29 @@ class TestDataLeakage(unittest.TestCase):
 
         return manipulated
 
-    def _calculate_result(self, original: pd.DataFrame, manipulated: pd.DataFrame) -> None:
+    def _calculate_result(self, original: tuple, manipulated: tuple) -> None:
 
-        split = "_split"
-        train = "train"
-        test = "test"
-
-        original_train = original.loc[original[split] == train]
-        original_test = original.loc[original[split] == test]
-
-        manipulated_train = manipulated.loc[manipulated[split] == train]
-        manipulated_test = manipulated.loc[manipulated[split] == test]
-
-        # Check both datasets contain training and testing data
-        dataset_check = [
-            original_train.empty,
-            original_test.empty,
-            manipulated_train.empty,
-            manipulated_test.empty
-        ]
-
-        for i in dataset_check:
-            self.assertFalse(i)
-
-        # Check manipulating test data does not affect training data
-        pd.testing.assert_frame_equal(original_train, manipulated_train)
-
-        # Check that split membership remains unchanged
-        pd.testing.assert_index_equal(original_test.index, manipulated_test.index)
-
-        # Proof that training and testing data do not overlap
-        self.assertTrue(original_train.index.intersection(original_test.index).empty)
-        self.assertTrue(manipulated_train.index.intersection(manipulated_test.index).empty)
-
-        # Ensure that the manipulation actually affects the test data
-        self.assertFalse(original_test.equals(manipulated_test))
+        X_tr_o, X_te_o, y_tr_o, y_te_o = original
+        X_tr_m, X_te_m, y_tr_m, y_te_m = manipulated
+    
+        # both runs contain training and testing data
+        for part in (X_tr_o, X_te_o, X_tr_m, X_te_m):
+            self.assertFalse(part.empty)
+    
+        # manipulating test data does not affect training data
+        pd.testing.assert_frame_equal(X_tr_o, X_tr_m)
+        pd.testing.assert_series_equal(y_tr_o, y_tr_m)
+    
+        # the same test rows remain, with the same labels
+        pd.testing.assert_index_equal(X_te_o.index, X_te_m.index)
+        pd.testing.assert_series_equal(y_te_o, y_te_m)
+    
+        # train and test do not overlap
+        self.assertTrue(X_tr_o.index.intersection(X_te_o.index).empty)
+        self.assertTrue(X_tr_m.index.intersection(X_te_m.index).empty)
+    
+        # the manipulation actually changed the test data
+        self.assertFalse(X_te_o.equals(X_te_m))
 
     def _run_pipeline(self, dataset: pd.DataFrame) -> pd.DataFrame:
 
