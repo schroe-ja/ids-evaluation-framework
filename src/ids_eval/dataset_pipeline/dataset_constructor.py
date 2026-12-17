@@ -10,9 +10,8 @@ from ids_eval.dto.run_config import RunConfig
 from ids_eval.enumeration.internal_label import InternalLabel
 from ids_eval.exception.no_data_loaded import NoDataLoaded
 
-
 class DatasetConstructor:
-    def __init__(self, config: RunConfig):
+    def __init__(self, config: RunConfig) -> None:
         self.config: RunConfig = config
         self.metadata = {"sources": [], "steps": []}
         self.logger = logging.getLogger(__name__)
@@ -20,7 +19,9 @@ class DatasetConstructor:
         self.nfstream = None
 
     def _load_single_file(self, file_path: str, use_pyarrow: bool = False) -> pd.DataFrame:
+
         _, extension = os.path.splitext(file_path)
+
         if extension == ".csv":
             if use_pyarrow:
                 try:
@@ -36,60 +37,64 @@ class DatasetConstructor:
             df = pd.read_parquet(file_path)
         elif extension == ".pcap":
             df = self._load_pcap_file(file_path)
+
             if df.empty:
                 self.logger.warning("No .pcap was selected.")
+
                 return df
             if self.labeler:
                 self.logger.info("Applying time-window labeling.")
                 df = self.labeler.label(df)
         else:
             self.logger.warning(f"Unsupported file format: {extension}. Skipping file: {file_path}")
+
             return pd.DataFrame()
 
         df.columns = df.columns.str.strip()
+
         return df
 
     def _load_pcap_file(self, file_path: str) -> pd.DataFrame:
+
         """Ingest a PCAP into a per-flow DataFrame via nfstream."""
         #only load nfstream's C engine when a pcap is really read
         from nfstream import NFStreamer
 
         file_size_mb = os.path.getsize(file_path) / (1024 * 1024)
+        nfs = self.nfstream
 
         self.logger.info(f"Loading PCAP '{file_path}' ({file_size_mb:.1f} MB) via nfstream")
+
         streamer = NFStreamer(
             source=file_path,
-            # --- FLOW LOGIK ---
-            idle_timeout= self.nfstream.idle_timeout,
-            active_timeout= self.nfstream.active_timeout,
-
-            # --- FEATURE LOGIK ---
-            statistical_analysis= self.nfstream.statistical_analysis,
-            splt_analysis= self.nfstream.splt_analysis,
-            n_dissections= self.nfstream.n_dissections,
-
+            # --- FLOW LOGIC ---
+            idle_timeout= nfs.idle_timeout,
+            active_timeout= nfs.active_timeout,
+            # --- FEATURE LOGIC ---
+            statistical_analysis= nfs.statistical_analysis,
+            splt_analysis= nfs.splt_analysis,
+            n_dissections= nfs.n_dissections,
             # --- BYTE-DEFINITION ---
-            accounting_mode= self.nfstream.accounting_mode,
-
+            accounting_mode= nfs.accounting_mode,
             # --- PERFORMANCE ---
-            n_meters= self.nfstream.n_meters,
-            performance_report= self.nfstream.performance_report,
-
+            n_meters= nfs.n_meters,
+            performance_report= nfs.performance_report,
             # --- TRAFFIC ---
-            decode_tunnels= self.nfstream.decode_tunnels,
-            bpf_filter= self.nfstream.bpf_filter,
-            snapshot_length= self.nfstream.snapshot_length,
-
+            decode_tunnels= nfs.decode_tunnels,
+            bpf_filter= nfs.bpf_filter,
+            snapshot_length= nfs.snapshot_length,
             # --- SYSTEM ---
-            system_visibility_mode= self.nfstream.system_visibility_mode
+            system_visibility_mode= nfs.system_visibility_mode
         )
         df = streamer.to_pandas()
 
         self.logger.info(f"Extracted {len(df)} flows from '{file_path}'")
+
         return df
 
 
     def _apply_label_column(self, df: pd.DataFrame, subfile: SubfileConfig) -> pd.DataFrame:
+
         """Extracts labels from a CSV column and sets attack_category and target_label."""
         label_col = subfile.label_column
 
@@ -115,6 +120,7 @@ class DatasetConstructor:
     def __load_df_and_set_target(
         self, file_path: str, subfile: SubfileConfig, use_pyarrow: bool = False
     ) -> pd.DataFrame:
+
         df = self._load_single_file(file_path, use_pyarrow=use_pyarrow)
         if df.empty:
             return df
@@ -137,25 +143,30 @@ class DatasetConstructor:
         return df
 
     def construct(self) -> list[pd.DataFrame]:
+
         if not self.config.data_manager:
             self.logger.error("No datasets configured to load.")
             raise NoDataLoaded("No datasets configured to load.")
+
         config_datasets: list[DatasetConfig] = self.config.data_manager.dataset
         constructed_datasets = []
+
         for i, dataset in enumerate(config_datasets):
             self.logger.info(f"Constructing {dataset.name} dataset.")
 
             self.labeler = TimeWindowLabeler(dataset.windows) if dataset.windows else None
             self.nfstream = dataset.nfstream
-            if not dataset.windows and any(
-                subfile.subpath.endswith(".pcap") for subfile in dataset.constructor.subfiles
-            ):
+
+            check_pcap = [subfile.subpath.endswith(".pcap") for subfile in dataset.constructor.subfiles]
+            
+            if not dataset.windows and any(check_pcap):
                 self.logger.warning(
                     f"Dataset '{dataset.name}' has pcap subfiles but no time windows for labeling. All extracted flows will be (BENIGN) per default."
                 )
 
             constructed_subfiles = []
             use_pyarrow = dataset.constructor.use_pyarrow
+
             if use_pyarrow:
                 self.logger.info("Using PyArrow backend for CSV loading")
 

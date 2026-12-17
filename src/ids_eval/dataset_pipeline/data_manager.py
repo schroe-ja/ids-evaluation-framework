@@ -13,7 +13,6 @@ from ids_eval.dataset_pipeline.dataset_splitter import DatasetSplitter
 from ids_eval.dto.run_config import RunConfig
 from ids_eval.run_config_pipeline.config_manager import ConfigManager
 
-
 class DataManager:
     """Orchestrates the entire data preparation pipeline."""
 

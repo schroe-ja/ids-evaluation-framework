@@ -102,11 +102,8 @@ class ResultsVisualizer:
 
         return groups
 
-    def _plot_grouped_bar_for_group(
-        self,
-        evaluations: list[FormattedEvaluation],
-        group: _ComparisonGroup,
-    ) -> None:
+    def _plot_grouped_bar_for_group(self, evaluations: list[FormattedEvaluation], group: _ComparisonGroup,) -> None:
+        
         all_data: dict[str, dict[str, dict[str, float]]] = {}
         for mi in group.metrics:
             collected = self._collect_test_metric(evaluations, mi.key)
@@ -128,41 +125,32 @@ class ResultsVisualizer:
                 all_dataset_labels.update(ds_dict.keys())
         datasets_sorted = sorted(all_dataset_labels)
 
-        single_dataset = len(datasets_sorted) == 1
+        safe_group = group.group_id.replace(" ", "_")
 
-        series: list[tuple[str, dict[str, float]]] = []
-        if single_dataset:
-            ds = datasets_sorted[0]
-            for metric_name, model_dict in all_data.items():
+        for metric_name, model_dict in all_data.items():
+            series: list[tuple[str, dict[str, float]]] = []
+
+            for ds in datasets_sorted:
                 values: dict[str, float] = {}
                 for model in models_sorted:
                     val = model_dict.get(model, {}).get(ds)
                     if val is not None:
                         values[model] = val
                 if values:
-                    series.append((metric_name, values))
-        else:
-            for metric_name, model_dict in all_data.items():
-                for ds in datasets_sorted:
-                    values = {}
-                    for model in models_sorted:
-                        val = model_dict.get(model, {}).get(ds)
-                        if val is not None:
-                            values[model] = val
-                    if values:
-                        series.append((f"{metric_name} ({ds})", values))
+                    series.append((ds, values))
+            
+            if not series:
+                continue
 
-        if not series:
-            return
-
-        safe_group = group.group_id.replace(" ", "_")
-        self._render_grouped_bar_chart(
-            models=models_sorted,
-            series=series,
-            title=f"Comparison -- {group.group_id.replace('_', ' ').title()}",
-            ylabel="Value",
-            filename=f"comparison_{safe_group}.png",
-        )
+            safe_metric = metric_name.lower().replace(" ", "_").replace("/", "_")
+            
+            self._render_grouped_bar_chart(
+                models=models_sorted,
+                series=series,
+                title=f"{metric_name} -- {group.group_id.replace('_', ' ').title()}",
+                ylabel="Value",
+                filename=f"comparison_{safe_group}_{safe_metric}.png",
+            )
 
     def _plot_heatmaps_for_group(
         self,
@@ -325,6 +313,7 @@ class ResultsVisualizer:
         ylabel: str,
         filename: str,
     ) -> None:
+
         n_models = len(models)
         n_series = len(series)
         if n_models == 0 or n_series == 0:
@@ -372,6 +361,7 @@ class ResultsVisualizer:
         title: str,
         filename: str,
     ) -> None:
+
         n_rows, n_cols = matrix.shape
         fig_w = max(8, n_cols * 1.5)
         fig_h = max(6, n_rows * 1.2)
