@@ -1,6 +1,7 @@
 import gc
 import logging
 import os
+import tempfile
 
 import pandas as pd
 
@@ -117,9 +118,7 @@ class DatasetConstructor:
 
         return df
 
-    def __load_df_and_set_target(
-        self, file_path: str, subfile: SubfileConfig, use_pyarrow: bool = False
-    ) -> pd.DataFrame:
+    def __load_df_and_set_target(self, file_path: str, subfile: SubfileConfig, use_pyarrow: bool = False) -> pd.DataFrame:
 
         df = self._load_single_file(file_path, use_pyarrow=use_pyarrow)
         if df.empty:
@@ -158,78 +157,60 @@ class DatasetConstructor:
             self.nfstream = dataset.nfstream
 
             check_pcap = [subfile.subpath.endswith(".pcap") for subfile in dataset.constructor.subfiles]
-            
             if not dataset.windows and any(check_pcap):
                 self.logger.warning(
                     f"Dataset '{dataset.name}' has pcap subfiles but no time windows for labeling. All extracted flows will be (BENIGN) per default."
                 )
 
-            constructed_subfiles = []
-            use_pyarrow = dataset.constructor.use_pyarrow
+            feature_mapping = dataset.constructor.feature_mapping
 
-            if use_pyarrow:
-                self.logger.info("Using PyArrow backend for CSV loading")
+            with tempfile.TemporaryDirectory(prefix=f"dataset_{i}_") as intermediate_dir:
 
-            for subfile in dataset.constructor.subfiles:
-                full_path = os.path.join(dataset.constructor.base_path, subfile.subpath)
+                part_number = 0
 
-                if not os.path.exists(full_path):
-                    self.logger.warning(f"Path '{full_path}' does not exist. Skipping.")
-                    continue
+                for subfile in dataset.constructor.subfiles:
+                    full_path = os.path.join(dataset.constructor.base_path, subfile.subpath)
 
-                if os.path.isdir(full_path):
-                    # look recursively for files in the directory
-                    for root, _, files in os.walk(full_path):
-                        for file in files:
-                            file_path = os.path.join(root, file)
-                            loaded_df = self.__load_df_and_set_target(file_path, subfile, use_pyarrow=use_pyarrow)
-                            constructed_subfiles.append(loaded_df)
-                else:
-                    loaded_df = self.__load_df_and_set_target(full_path, subfile, use_pyarrow=use_pyarrow)
-                    constructed_subfiles.append(loaded_df)
+                    if not os.path.exists(full_path):
+                        self.logger.warning(f"Path '{full_path}' does not exist. Skipping.")
+                        continue
+                    
+                    if os.path.isdir(full_path):
+                        files_to_process = [
+                            os.path.join(root, name)
+                            for root, _, names in os.walk(full_path)
+                            for name in sorted(names)
+                            if name.lower().endswith((".csv", ".parquet", ".pcap"))
+                        ]
+                    else:
+                        files_to_process = [full_path]
 
-                del loaded_df
+                    for file_path in files_to_process:
+                        loaded_df = self.__load_df_and_set_target(file_path, subfile)
 
-            if not constructed_subfiles:
-                self.logger.error("No data loaded. Please check the configuration and paths.")
-                raise NoDataLoaded(f"No data loaded for subfile: {str(dataset.constructor.subfiles)}")
+                        if loaded_df.empty:
+                            del loaded_df
+                            continue
+                        
+                        if feature_mapping:
+                            loaded_df = loaded_df.reindex(
+                                columns=list(feature_mapping.keys()) + InternalLabel.__values__()
+                            )
+                            loaded_df = loaded_df.rename(columns=feature_mapping)
 
-            # Concatenate all subfiles into a single dataset
-            dataset_df = pd.concat(constructed_subfiles, ignore_index=True, copy=False)
+                        part_path = os.path.join(intermediate_dir, f"part_{part_number:06d}.parquet")
 
-            # Free memory from individual subfile DataFrames
-            del constructed_subfiles
-            gc.collect()
+                        loaded_df.to_parquet(part_path, index=False)
 
-            # Apply feature mapping if configured (for cross-dataset evaluation)
-            # This also drops all columns NOT in the mapping to reduce memory and ensure consistency
-            feature_mapping = self.config.data_manager.dataset[i].constructor.feature_mapping
-            if feature_mapping:
-                # Columns to keep: mapped features + internal labels
-                internal_labels = InternalLabel.__values__()
-                columns_to_keep = list(feature_mapping.keys()) + internal_labels
-                columns_to_keep = [col for col in columns_to_keep if col in dataset_df.columns]
+                        part_number += 1
 
-                # Calculate how many columns we need to drop
-                original_cols = len(dataset_df.columns)
-                dataset_df = dataset_df[columns_to_keep]
-                dropped_cols = original_cols - len(dataset_df.columns)
+                        del loaded_df
+                        gc.collect()
 
-                # Rename the mapped columns
-                dataset_df = dataset_df.rename(columns=feature_mapping)
+                if part_number == 0:
+                    raise NoDataLoaded(f"No data loaded for dataset: {dataset.name}")
 
-                self.logger.info(
-                    f"Applied feature mapping: kept {len(feature_mapping)} features, " f"dropped {dropped_cols} columns"
-                )
-                self.metadata["steps"].append(
-                    {
-                        "action": "Feature mapping",
-                        "kept_features": len(feature_mapping),
-                        "dropped_columns": dropped_cols,
-                        "mappings": feature_mapping,
-                    }
-                )
-                gc.collect()
+                dataset_df = pd.read_parquet(intermediate_dir)
 
             self.logger.info(f"Dataset loaded. Total size with cleaning: {str(dataset_df.shape)}")
             self.metadata["steps"].append(
